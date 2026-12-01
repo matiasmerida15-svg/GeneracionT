@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokédex - Tu Guía Pokémon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<!-- Página de Bienvenida -->
+<div id="welcomePage" class="page active">
+<div class="welcome-container">
+<div class="welcome-header">
+<h1>¡Bienvenido a la Pokédex!</h1>
+<p class="subtitle">Tu guía completa del mundo Pokémon</p>
+</div>
+<div class="welcome-content">
+<div class="welcome-info">
+<div class="info-card">
+<div class="icon">🔍</div>
+<h3>Busca Pokémon</h3>
+<p>Encuentra cualquier Pokémon por nombre o número. Accede a toda su información detallada.</p>
+</div>
+<div class="info-card">
+<div class="icon">⭐</div>
+<h3>Marca Favoritos</h3>
+<p>Guarda tus Pokémon favoritos haciendo clic en el corazón para tenerlos siempre a mano.</p>
+</div>
+<div class="info-card">
+<div class="icon">📋</div>
+<h3>Tu Colección</h3>
+<p>Accede a tu apartado de favoritos para ver todos tus Pokémon guardados.</p>
+</div>
+<div class="info-card">
+<div class="icon">📊</div>
+<h3>Información Completa</h3>
+<p>Consulta estadísticas, tipos, habilidades y mucho más de cada Pokémon.</p>
+</div>
+</div>
+<div class="welcome-features">
+<h3>Características principales:</h3>
+<ul>
+<li>✓ Base de datos completa de Pokémon de múltiples generaciones</li>
+<li>✓ Sistema rápido de búsqueda inteligente</li>
+<li>✓ Gestión de favoritos persistente</li>
+<li>✓ Interfaz intuitiva y responsiva</li>
+<li>✓ Información detallada: tipos, habilidades, estadísticas</li>
+<li>✓ Diseño moderno e interactivo</li>
+</ul>
+</div>
+<button class="btn btn-primary btn-large" onclick="goToPage('searchPage')">
+Comenzar Exploración
+</button>
+</div>
+</div>
+</div>
+<!-- Página de Búsqueda -->
+<div id="searchPage" class="page">
+<nav class="navbar">
+<div class="nav-container">
+<h1 class="logo" onclick="goToPage('welcomePage')">Pokédex</h1>
+<div class="nav-links">
+<button class="nav-btn" onclick="goToPage('searchPage')">Buscar</button>
+<button class="nav-btn" onclick="goToPage('favoritesPage')">Favoritos <span class="favorite-count"
+
+id="favCount">0</span></button>
+</div>
+</div>
+
+</nav>
+<div class="search-container">
+<div class="search-box">
+<input
+type="text"
+id="searchInput"
+placeholder="Busca un Pokémon por nombre o número..."
+onkeyup="searchPokemon()"
+>
+<button class="btn btn-search" onclick="searchPokemon()">🔍</button>
+</div>
+<div class="filter-buttons">
+<button class="filter-btn active" onclick="filterByType('all')">Todos</button>
+<button class="filter-btn" onclick="filterByType('fire')">Fuego</button>
+<button class="filter-btn" onclick="filterByType('water')">Agua</button>
+<button class="filter-btn" onclick="filterByType('grass')">Planta</button>
+<button class="filter-btn" onclick="filterByType('electric')">Eléctrico</button>
+<button class="filter-btn" onclick="filterByType('psychic')">Psíquico</button>
+</div>
+</div>
+<div id="pokemonGrid" class="pokemon-grid">
+<!-- Los Pokémon se cargarán aquí -->
+</div>
+<div id="loadingSpinner" class="loading-spinner" style="display: none;">
+<div class="spinner"></div>
+<p>Cargando Pokémon...</p>
+</div>
+<div id="noResults" class="no-results" style="display: none;">
+<p>No se encontraron Pokémon. Intenta con otro término de búsqueda.</p>
+</div>
+</div>
+<!-- Página de Favoritos -->
+<div id="favoritesPage" class="page">
+<nav class="navbar">
+<div class="nav-container">
+<h1 class="logo" onclick="goToPage('welcomePage')">Pokédex</h1>
+<div class="nav-links">
+<button class="nav-btn" onclick="goToPage('searchPage')">Buscar</button>
+<button class="nav-btn" onclick="goToPage('favoritesPage')">Favoritos <span class="favorite-count"
+
+id="favCount2">0</span></button>
+</div>
+</div>
+</nav>
+<div class="favorites-header">
+<h2>Mis Pokémon Favoritos</h2>
+<button class="btn btn-danger" onclick="clearAllFavorites()" id="clearBtn" style="display: none;">
+Limpiar Todo
+</button>
+</div>
+<div id="favoritesGrid" class="pokemon-grid">
+<!-- Los favoritos se cargarán aquí -->
+</div>
+<div id="noFavorites" class="no-results">
+<p>Aún no tienes Pokémon favoritos. ¡Ve a buscar y marca tus favoritos!</p>
+<button class="btn btn-primary" onclick="goToPage('searchPage')">Ir a Buscar</button>
+</div>
+</div>
+<!-- Modal de Detalles -->
+<div id="detailsModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<div id="modalBody" class="modal-body">
+<!-- Los detalles del Pokémon se cargarán aquí -->
+</div>
+</div>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

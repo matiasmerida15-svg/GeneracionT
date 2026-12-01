@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Explorá Pokémon, conocé sus características y guardá tus favoritos en tu Pokédex personal.">
+  <title>Pokédex — Explorá el mundo Pokémon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="welcomePage" class="page active">
+      <header class="welcome-topbar">
+        <a class="brand" href="#" onclick="goToPage('welcomePage'); return false;" aria-label="Pokédex, inicio">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>pokédex<span class="brand-period">.</span></span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> Tu aventura empieza acá</span>
+      </header>
+
+      <main class="welcome-container">
+        <section class="welcome-hero" aria-labelledby="welcomeTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> TU GUÍA DEL MUNDO POKÉMON</p>
+            <h1 id="welcomeTitle">Hay todo un mundo<br>por <span>descubrir.</span></h1>
+            <p class="subtitle">Encontrá tus Pokémon favoritos, explorá sus habilidades y armá una colección a tu manera.</p>
+            <button class="btn btn-primary btn-large" type="button" onclick="goToPage('searchPage')">
+              Empezar a explorar <span aria-hidden="true">→</span>
+            </button>
+            <div class="hero-proof">
+              <span class="proof-avatars" aria-hidden="true"><i>⚡</i><i>🔥</i><i>🌿</i></span>
+              <span>Una Pokédex para curiosos y entrenadores</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="hero-pokeball"><span></span></div>
+            <div class="float-card float-card-top"><span class="float-icon">✦</span><span>Tu próxima aventura</span></div>
+            <div class="float-card float-card-bottom"><span class="float-spark">✳</span><span>¡Atrápalos a todos!</span></div>
+            <span class="art-spark spark-one">✦</span>
+            <span class="art-spark spark-two">✳</span>
+          </div>
+        </section>
+
+        <section class="welcome-content" aria-label="Qué podés hacer">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TODO LO QUE NECESITÁS</p>
+              <h2>Tu aventura, a tu ritmo.</h2>
+            </div>
+            <p class="section-note">Explorá, aprendé y guardá los que más te gustan.</p>
+          </div>
+          <div class="welcome-info">
+            <article class="info-card">
+              <span class="info-icon icon-search" aria-hidden="true">⌕</span>
+              <h3>Encontrá cualquiera</h3>
+              <p>Buscá por nombre o número y llegá directo al Pokémon que tenés en mente.</p>
+              <span class="card-index">01</span>
+            </article>
+            <article class="info-card">
+              <span class="info-icon icon-favorite" aria-hidden="true">♡</span>
+              <h3>Guardá tus favoritos</h3>
+              <p>Marcá los que más te gustan y volvé a ellos cuando quieras.</p>
+              <span class="card-index">02</span>
+            </article>
+            <article class="info-card">
+              <span class="info-icon icon-collection" aria-hidden="true">▦</span>
+              <h3>Armá tu colección</h3>
+              <p>Tené todos tus elegidos en un solo lugar, siempre a mano.</p>
+              <span class="card-index">03</span>
+            </article>
+            <article class="info-card">
+              <span class="info-icon icon-stats" aria-hidden="true">↗</span>
+              <h3>Conocé cada detalle</h3>
+              <p>Descubrí sus tipos, estadísticas, habilidades y mucho más.</p>
+              <span class="card-index">04</span>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer welcome-footer">
+        <span>Hecha para explorar.</span>
+        <span>Una Pokédex independiente para fans Pokémon.</span>
+      </footer>
+    </section>
+
+    <section id="searchPage" class="page app-page">
+      <nav class="navbar" aria-label="Navegación principal">
+        <div class="nav-container">
+          <a class="brand" href="#" onclick="goToPage('welcomePage'); return false;" aria-label="Pokédex, inicio">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>pokédex<span class="brand-period">.</span></span>
+          </a>
+          <div class="nav-links">
+            <button class="nav-btn active" type="button" onclick="goToPage('searchPage')">Explorar</button>
+            <button class="nav-btn" type="button" onclick="goToPage('favoritesPage')">
+              Favoritos <span class="favorite-count" id="favCount">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="app-main">
+        <section class="explore-intro">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> LA POKÉDEX</p>
+            <h1>¿A quién buscamos?</h1>
+            <p class="explore-subtitle">Hay un Pokémon esperando que lo descubras.</p>
+          </div>
+          <div class="backend-status" id="backendStatus" aria-live="polite">
+            <span>Comprobando conexión...</span>
+          </div>
+        </section>
+
+        <section class="search-panel" aria-label="Buscar y filtrar Pokémon">
+          <label class="search-box" for="searchInput">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscá por nombre o número..."
+              onkeyup="searchPokemon()"
+              autocomplete="off"
+            >
+            <span class="search-hint">Buscar</span>
+          </label>
+          <div class="filter-row">
+            <span class="filter-label">TIPO</span>
+            <div class="filter-buttons" role="group" aria-label="Filtrar por tipo">
+              <button class="filter-btn active" type="button" onclick="filterByType('all')">Todos</button>
+              <button class="filter-btn filter-fire" type="button" onclick="filterByType('fire')">Fuego</button>
+              <button class="filter-btn filter-water" type="button" onclick="filterByType('water')">Agua</button>
+              <button class="filter-btn filter-grass" type="button" onclick="filterByType('grass')">Planta</button>
+              <button class="filter-btn filter-electric" type="button" onclick="filterByType('electric')">Eléctrico</button>
+              <button class="filter-btn filter-psychic" type="button" onclick="filterByType('psychic')">Psíquico</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="pokemonGrid" class="pokemon-grid" aria-live="polite"></div>
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;" role="status">
+          <div class="spinner"></div>
+          <p>Preparando tu Pokédex...</p>
+        </div>
+        <div id="noResults" class="no-results" style="display: none;">
+          <span class="empty-icon" aria-hidden="true">⌕</span>
+          <h2>No encontramos resultados</h2>
+          <p>Probá con otro nombre, número o tipo.</p>
+        </div>
+      </main>
+      <footer class="site-footer app-footer">
+        <span>pokédex<span class="brand-period">.</span></span>
+        <span>Datos de Pokémon provistos por PokéAPI</span>
+      </footer>
+    </section>
+
+    <section id="favoritesPage" class="page app-page">
+      <nav class="navbar" aria-label="Navegación principal">
+        <div class="nav-container">
+          <a class="brand" href="#" onclick="goToPage('welcomePage'); return false;" aria-label="Pokédex, inicio">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>pokédex<span class="brand-period">.</span></span>
+          </a>
+          <div class="nav-links">
+            <button class="nav-btn" type="button" onclick="goToPage('searchPage')">Explorar</button>
+            <button class="nav-btn active" type="button" onclick="goToPage('favoritesPage')">
+              Favoritos <span class="favorite-count" id="favCount2">0</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main class="app-main favorites-main">
+        <section class="favorites-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> TU COLECCIÓN PERSONAL</p>
+            <h1>Mis favoritos<span class="brand-period">.</span></h1>
+            <p class="explore-subtitle">Los Pokémon que elegiste para tener siempre cerca.</p>
+          </div>
+          <button class="btn btn-danger" type="button" onclick="clearAllFavorites()" id="clearBtn" style="display: none;">
+            <span aria-hidden="true">⌫</span> Limpiar colección
+          </button>
+        </section>
+        <div id="favoritesGrid" class="pokemon-grid"></div>
+        <div id="noFavorites" class="no-results">
+          <span class="empty-icon empty-heart" aria-hidden="true">♡</span>
+          <h2>Tu colección empieza acá</h2>
+          <p>Todavía no guardaste ningún Pokémon. Encontrá uno que te guste y sumalo a favoritos.</p>
+          <button class="btn btn-primary" type="button" onclick="goToPage('searchPage')">Explorar Pokémon <span aria-hidden="true">→</span></button>
+        </div>
+      </main>
+      <footer class="site-footer app-footer">
+        <span>pokédex<span class="brand-period">.</span></span>
+        <span>Tu selección, tu aventura.</span>
+      </footer>
+    </section>
+
+    <div id="detailsModal" class="modal" role="dialog" aria-modal="true" aria-label="Detalles del Pokémon">
+      <div class="modal-content">
+        <button class="close" type="button" onclick="closeModal()" aria-label="Cerrar detalles">&times;</button>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
